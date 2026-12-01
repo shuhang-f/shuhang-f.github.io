@@ -5,7 +5,6 @@ import groupPortrait from "../assets/group-portrait.jpg";
 import graduationWalk from "../assets/graduation-walk.png";
 import assistedWorkflows from "../assets/assisted-workflows.jpg";
 import BrandIcon from "../components/BrandIcon.astro";
-import ProjectVisual from "../components/ProjectVisual.astro";
 import SiteFooter from "../components/SiteFooter.astro";
 import SiteHeader from "../components/SiteHeader.astro";
 import { experience, featuredProjects, otherProjects } from "../data/site";
@@ -28,7 +27,7 @@ const projectId = (index: string) => `project-${index}`;
 
 <BaseLayout
   title="Shuhang Feng — Selected Work"
-  description="Shuhang Feng is a product engineer in California. Explore his AI trading agent, TFT calculator, self-hosted AI assistant, and community projects."
+  description="Shuhang Feng is a product engineer in California. Explore his AI trading agent, hackathon-built purchasing and property review agents, and community projects."
   canonicalPath="/"
   socialImage="/og.png"
 >
@@ -77,8 +76,8 @@ const projectId = (index: string) => `project-${index}`;
         <p class="tech-label">Featured work</p>
         <h2 id="featured-title">Projects I build and use.</h2>
         <p>
-          Hive Terminal is what I build at Ordinal Hive. The calculator came from
-          learning TFT, and the assistant runs on my own server.
+          Hive Terminal is what I build at Ordinal Hive. Restock Rex and UN are
+          recent hackathon builds, both live.
         </p>
       </header>
 
@@ -104,21 +103,17 @@ const projectId = (index: string) => `project-${index}`;
               </div>
             </div>
             <div class="featured-project-media">
-              {project.screenshot ? (
-                <figure class="project-shot">
-                  <Image
-                    src={project.screenshot.image}
-                    alt={project.screenshot.alt}
-                    widths={[640, 960, 1440]}
-                    sizes="(max-width: 1000px) 100vw, 62vw"
-                    format="webp"
-                    loading="lazy"
-                    decoding="async"
-                  />
-                </figure>
-              ) : (
-                <ProjectVisual type={project.visual} />
-              )}
+              <figure class="project-shot">
+                <Image
+                  src={project.screenshot.image}
+                  alt={project.screenshot.alt}
+                  widths={[640, 960, 1440]}
+                  sizes="(max-width: 1000px) 100vw, 62vw"
+                  format="webp"
+                  loading="lazy"
+                  decoding="async"
+                />
+              </figure>
             </div>
           </article>
         ))}
@@ -136,11 +131,15 @@ const projectId = (index: string) => `project-${index}`;
             <div class="project-kicker"><span>{project.index}</span><span>{project.type}</span></div>
             <h3>{project.name}</h3>
             <p>{project.description}</p>
-            <a class:list={["text-link", { "icon-link": project.href.startsWith("https://github.com/") }]} href={project.href} target={project.external ? "_blank" : undefined} rel={project.external ? "noopener" : undefined}>
-              {project.href.startsWith("https://github.com/") && <BrandIcon brand="github" />}
-              <span>{project.label}</span>
-              {!project.href.startsWith("https://github.com/") && <span aria-hidden="true">↗</span>}
-            </a>
+            <div class="more-work-links">
+              {project.links.map((link) => (
+                <a class:list={["text-link", { "icon-link": link.href.startsWith("https://github.com/") }]} href={link.href} target={link.external ? "_blank" : undefined} rel={link.external ? "noopener" : undefined}>
+                  {link.href.startsWith("https://github.com/") && <BrandIcon brand="github" />}
+                  <span>{link.label}</span>
+                  {!link.href.startsWith("https://github.com/") && <span aria-hidden="true">↗</span>}
+                </a>
+              ))}
+            </div>
           </article>
         ))}
       </div>

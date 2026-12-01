@@ -6,7 +6,7 @@ Live at [shuhang-f.github.io](https://shuhang-f.github.io).
 
 ## Site structure
 
-- Project-first homepage led by Hive Terminal, TFT Damage Lab, and OpenClaw at Home
+- Project-first homepage led by Hive Terminal, Restock Rex, and UN Property Review Desk, with live screenshots
 - Three detailed case files covering an AI trading agent, production reliability, and a self-hosted AI assistant
 - Product screenshots and a before/after evaluation table on the Hive Terminal case
 - Compact career timeline, personal context, and direct contact links

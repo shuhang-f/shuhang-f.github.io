@@ -3,6 +3,8 @@ import hiveLimitTicket from "../assets/hive-terminal/limit-order-ticket.png";
 import hiveMarketAnswer from "../assets/hive-terminal/market-answer.png";
 import hiveRecurringDraft from "../assets/hive-terminal/recurring-buy-draft.png";
 import hiveRobinhoodDiscover from "../assets/hive-terminal/robinhood-discover.png";
+import restockRexApprovals from "../assets/hackathons/restock-rex-approvals.png";
+import unReviewDesk from "../assets/hackathons/un-review-desk.png";
 
 export type CaseStudy = {
   slug: string;
@@ -46,46 +48,68 @@ export const featuredProjects = [
   },
   {
     index: "02",
-    kind: "Public project",
-    name: "TFT Damage Lab",
-    title: "See how a TFT damage calculation works.",
+    kind: "Hackathon · Nov 2026",
+    name: "Restock Rex",
+    title: "A purchasing agent that never holds the checkbook.",
     description:
-      "I built this while learning Teamfight Tactics. You can follow the damage calculation from inputs to formulas to results, in English or Chinese.",
-    facts: ["Live Next.js app", "English + 中文", "Automated calculation tests"],
+      "A purchasing agent for a repair shop, built with a teammate at the Personal Agents Hackathon. It reorders parts that run short, rechecks live stock and price before buying, and sends orders over the owner's limit for approval. My teammate wrote the rules engine. I built the tool-calling agent, the live run view, Cognee memory, a 7-scenario simulation suite, and the deployment.",
+    facts: ["Built in one day with a teammate", "7 of 7 simulation scenarios pass", "Live demo"],
     links: [
-      { label: "Try the live app", href: "https://tft-damage-lab.vercel.app/", external: true },
-      { label: "View the code", href: "https://github.com/shuhang-f/TFT_Damage_Lab", external: true },
+      { label: "Try the live demo", href: "https://parts-buyer-production.up.railway.app/", external: true },
+      { label: "View the code", href: "https://github.com/shuhang-f/parts-buyer", external: true },
     ],
-    visual: "tft" as const,
+    screenshot: {
+      image: restockRexApprovals,
+      alt: "Restock Rex's Approvals tab: 8 parts checked, 5 orders placed, $2,341 committed, and a $2,395 lamp module order held for the owner because it is $1,395 over the part's $1,000 limit, with the agent's reasons and Approve and Reject buttons.",
+    },
   },
   {
     index: "03",
-    kind: "Personal infrastructure",
-    name: "OpenClaw at Home",
-    title: "A self-hosted AI assistant for everyday use.",
+    kind: "Hackathon · Sep–Oct 2026",
+    name: "UN Property Review Desk",
+    title: "A lease-renewal desk that checks the evidence first.",
     description:
-      "I run a bilingual assistant through Telegram on my own server. Using it day to day has taught me about model quality, updates, credentials, outages, and recovery.",
-    facts: ["Daily Telegram use", "English + 中文", "Self-hosted on Hetzner"],
-    links: [{ label: "Read the operating story", href: "/work/openclaw-agent-hub/", external: false }],
-    visual: "openclaw" as const,
+      "A review desk for lease renewals and rent balances, built solo on the CopilotKit starter for AI Tinkerers' Agents, Everywhere hackathon. It builds evidence packets, searches public sources with Exa, and saves tasks only after approval. For Monad, I added review receipts on testnet and a public page that detects altered packets.",
+    facts: ["Solo build", "Review receipts on Monad testnet", "Live app + public verifier"],
+    links: [
+      { label: "Try the live app", href: "https://un-property-review-desk.dudu-f.chatgpt.site/", external: true },
+      { label: "View the code", href: "https://github.com/shuhang-f/UN", external: true },
+    ],
+    screenshot: {
+      image: unReviewDesk,
+      alt: "The UN review desk: a queue of units that need attention beside Unit 04's renewal review, showing a proposed 2% rent increase from $2,000 to $2,040 that is ready for review.",
+    },
   },
 ];
 
 export const otherProjects = [
   {
-    index: "04", name: "Production Reliability", type: "QA + infrastructure",
+    index: "04", name: "TFT Damage Lab", type: "Public project",
+    description: "I built this while learning Teamfight Tactics. You can follow the damage calculation from inputs to formulas to results, in English or Chinese.",
+    links: [
+      { label: "Try the live app", href: "https://tft-damage-lab.vercel.app/", external: true },
+      { label: "View code", href: "https://github.com/shuhang-f/TFT_Damage_Lab", external: true },
+    ],
+  },
+  {
+    index: "05", name: "OpenClaw at Home", type: "Personal infrastructure",
+    description: "I run a bilingual assistant through Telegram on my own server. Using it day to day has taught me about model quality, updates, credentials, outages, and recovery.",
+    links: [{ label: "Read the operating story", href: "/work/openclaw-agent-hub/", external: false }],
+  },
+  {
+    index: "06", name: "Production Reliability", type: "QA + infrastructure",
     description: "I turned user-reported production failures into reproducible test cases and verified the fixes.",
-    href: "/work/production-reliability/", label: "Read case study", external: false,
+    links: [{ label: "Read case study", href: "/work/production-reliability/", external: false }],
   },
   {
-    index: "05", name: "CineSphere v2", type: "Full-stack rebuild",
+    index: "07", name: "CineSphere v2", type: "Full-stack rebuild",
     description: "A React and Flask movie platform with typed interfaces, CSV import, MongoDB, and automated tests.",
-    href: "https://github.com/shuhang-f/Cinematic_synergy", label: "View code", external: true,
+    links: [{ label: "View code", href: "https://github.com/shuhang-f/Cinematic_synergy", external: true }],
   },
   {
-    index: "06", name: "LEAP Career Forum v2", type: "Community product",
+    index: "08", name: "LEAP Career Forum v2", type: "Community product",
     description: "A Django rebuild for a nonprofit community, covering authentication, search, discussions, and deployment settings.",
-    href: "https://github.com/shuhang-f/LEAP-Career-Forum", label: "View code", external: true,
+    links: [{ label: "View code", href: "https://github.com/shuhang-f/LEAP-Career-Forum", external: true }],
   },
 ];
 

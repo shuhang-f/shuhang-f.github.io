@@ -555,191 +555,12 @@ button:focus-visible {
   margin: 0;
 }
 
-.project-shot img,
-.project-visual {
+.project-shot img {
   width: 100%;
+  height: auto;
   border: 1px solid var(--line);
   border-radius: var(--radius-sm);
   box-shadow: var(--shadow-frame);
-}
-
-.project-shot img {
-  height: auto;
-}
-
-/* CSS-drawn project visuals */
-.project-visual {
-  display: flex;
-  flex-direction: column;
-  overflow: hidden;
-  color: var(--ink);
-  background: var(--surface);
-}
-
-.project-window-bar {
-  display: flex;
-  justify-content: space-between;
-  padding: 0.75rem 1rem;
-  border-bottom: 1px solid var(--line);
-  color: var(--muted);
-}
-
-.tft-preview,
-.openclaw-preview {
-  display: grid;
-  flex: 1;
-  gap: 1rem;
-  align-items: stretch;
-  padding: clamp(1rem, 2.5vw, 2rem);
-  background: var(--surface-sunken);
-}
-
-.tft-preview {
-  grid-template-columns: 0.75fr 1.25fr;
-}
-
-.openclaw-preview {
-  grid-template-columns: 1.15fr 0.85fr;
-}
-
-.tft-unit > span,
-.tft-formula > span,
-.openclaw-route > span {
-  color: var(--muted);
-  font-family: var(--mono);
-  font-size: 0.66rem;
-  letter-spacing: 0.04em;
-}
-
-.tft-unit,
-.tft-formula,
-.openclaw-chat,
-.openclaw-route {
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  padding: clamp(1rem, 2vw, 1.75rem);
-  border: 1px solid var(--line);
-  border-radius: var(--radius-sm);
-  background: var(--surface);
-}
-
-.tft-avatar {
-  display: grid;
-  width: clamp(64px, 8vw, 96px);
-  height: clamp(64px, 8vw, 96px);
-  place-items: center;
-  margin: 1.5rem 0 1rem;
-  border-radius: var(--radius-sm);
-  color: var(--on-accent);
-  background: var(--accent);
-  font-family: var(--mono);
-  font-size: 2rem;
-}
-
-.tft-unit p {
-  margin-bottom: 0.3rem;
-  font-size: 1.15rem;
-}
-
-.tft-unit small {
-  color: var(--muted);
-  font-size: 0.8rem;
-}
-
-.tft-formula > p {
-  display: flex;
-  justify-content: space-between;
-  margin: 0;
-  padding: 0.85rem 0;
-  border-bottom: 1px solid var(--line);
-  color: var(--muted);
-  font-size: 0.84rem;
-}
-
-.tft-formula i {
-  color: var(--ink);
-  font-family: var(--mono);
-  font-style: normal;
-}
-
-.tft-formula > div {
-  display: flex;
-  align-items: end;
-  justify-content: space-between;
-  margin-top: 1.5rem;
-  padding: 1rem 1.2rem;
-  border-radius: var(--radius-sm);
-  color: var(--ink);
-  background: var(--accent-soft);
-}
-
-.tft-formula > div span {
-  font-family: var(--mono);
-  font-size: 0.66rem;
-}
-
-.tft-formula b {
-  color: var(--accent);
-  font-family: var(--mono);
-  font-size: clamp(2rem, 3.5vw, 3.5rem);
-  font-weight: 400;
-  line-height: 0.85;
-}
-
-.openclaw-chat {
-  gap: 0.85rem;
-}
-
-.openclaw-chat p {
-  max-width: 88%;
-  margin: 0;
-  padding: 0.8rem 1rem;
-  border-radius: 12px;
-  font-size: 0.84rem;
-  line-height: 1.45;
-}
-
-.chat-user {
-  align-self: flex-end;
-  color: var(--on-accent);
-  background: var(--accent);
-}
-
-.chat-agent {
-  align-self: flex-start;
-  background: var(--surface-sunken);
-}
-
-.openclaw-route > p {
-  display: grid;
-  grid-template-columns: auto 1fr auto;
-  gap: 0.6rem;
-  align-items: center;
-  margin: 0;
-  padding: 0.85rem 0;
-  border-bottom: 1px solid var(--line);
-  font-family: var(--mono);
-  font-size: 0.76rem;
-}
-
-.openclaw-route i {
-  width: 0.5rem;
-  height: 0.5rem;
-  border-radius: 50%;
-  background: var(--accent);
-}
-
-.openclaw-route small {
-  color: var(--muted);
-}
-
-.openclaw-route > div {
-  margin-top: 1.5rem;
-  color: var(--muted);
-  font-family: var(--mono);
-  font-size: 0.7rem;
-  line-height: 1.6;
 }
 
 /* More work */
@@ -780,7 +601,10 @@ button:focus-visible {
   line-height: 1.6;
 }
 
-.more-work-grid article > a {
+.more-work-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 1.5rem;
   margin-top: auto;
 }
 
@@ -1959,21 +1783,6 @@ button:focus-visible {
 
   .featured-project-media {
     padding: 0.6rem;
-  }
-
-  .tft-preview,
-  .openclaw-preview {
-    grid-template-columns: 1fr;
-    padding: 0.75rem;
-  }
-
-  .tft-unit,
-  .openclaw-route {
-    display: none;
-  }
-
-  .tft-formula > div {
-    margin-top: 1rem;
   }
 
   .more-work-grid {
