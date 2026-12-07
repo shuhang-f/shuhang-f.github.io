@@ -3,6 +3,7 @@ import hiveLimitTicket from "../assets/hive-terminal/limit-order-ticket.png";
 import hiveMarketAnswer from "../assets/hive-terminal/market-answer.png";
 import hiveRecurringDraft from "../assets/hive-terminal/recurring-buy-draft.png";
 import hiveRobinhoodDiscover from "../assets/hive-terminal/robinhood-discover.png";
+import giftForwardGiftList from "../assets/hackathons/giftforward-gift-list.png";
 import restockRexApprovals from "../assets/hackathons/restock-rex-approvals.png";
 import unReviewDesk from "../assets/hackathons/un-review-desk.png";
 
@@ -48,6 +49,23 @@ export const featuredProjects = [
   },
   {
     index: "02",
+    kind: "Hackathon · Dec 2026",
+    name: "GiftForward",
+    title: "A charity gift list that shows only promo codes proven to work.",
+    description:
+      "A gift-shopping assistant for real charity wish lists, built with two teammates at the Product AI × SimplyCodes Hackathon. It loads a live list from MyRegistry, checks each gift against Axioms research, and shows a promo code only when SimplyCodes has verified that it works. I built the Next.js app on the three MCP servers, live price checks with Gemini and Google Search grounding, the Buy Now or Watch Later signal and watchlist, the filter that drops stale codes, and the Vercel deployment. My teammates built shared gift claiming, the budget planner, and the final design.",
+    facts: ["Built in one day with two teammates", "3 live MCP servers", "Live demo"],
+    links: [
+      { label: "Try the live demo", href: "https://giftforward.vercel.app/", external: true },
+      { label: "View the code", href: "https://github.com/shuhang-f/giftforward", external: true },
+    ],
+    screenshot: {
+      image: giftForwardGiftList,
+      alt: "GiftForward showing a Los Angeles charity's 40-gift wish list from MyRegistry, with a $250 budget planner and gift cards marked Watch Later because SimplyCodes has not verified codes at those stores.",
+    },
+  },
+  {
+    index: "03",
     kind: "Hackathon · Nov 2026",
     name: "Restock Rex",
     title: "A purchasing agent that never holds the checkbook.",
@@ -64,7 +82,7 @@ export const featuredProjects = [
     },
   },
   {
-    index: "03",
+    index: "04",
     kind: "Hackathon · Sep–Oct 2026",
     name: "UN Property Review Desk",
     title: "A lease-renewal desk that checks the evidence first.",
@@ -84,7 +102,7 @@ export const featuredProjects = [
 
 export const otherProjects = [
   {
-    index: "04", name: "TFT Damage Lab", type: "Public project",
+    index: "05", name: "TFT Damage Lab", type: "Public project",
     description: "I built this while learning Teamfight Tactics. You can follow the damage calculation from inputs to formulas to results, in English or Chinese.",
     links: [
       { label: "Try the live app", href: "https://tft-damage-lab.vercel.app/", external: true },
@@ -92,22 +110,22 @@ export const otherProjects = [
     ],
   },
   {
-    index: "05", name: "OpenClaw at Home", type: "Personal infrastructure",
+    index: "06", name: "OpenClaw at Home", type: "Personal infrastructure",
     description: "I run a bilingual assistant through Telegram on my own server. Using it day to day has taught me about model quality, updates, credentials, outages, and recovery.",
     links: [{ label: "Read the operating story", href: "/work/openclaw-agent-hub/", external: false }],
   },
   {
-    index: "06", name: "Production Reliability", type: "QA + infrastructure",
+    index: "07", name: "Production Reliability", type: "QA + infrastructure",
     description: "I turned user-reported production failures into reproducible test cases and verified the fixes.",
     links: [{ label: "Read case study", href: "/work/production-reliability/", external: false }],
   },
   {
-    index: "07", name: "CineSphere v2", type: "Full-stack rebuild",
+    index: "08", name: "CineSphere v2", type: "Full-stack rebuild",
     description: "A React and Flask movie platform with typed interfaces, CSV import, MongoDB, and automated tests.",
     links: [{ label: "View code", href: "https://github.com/shuhang-f/Cinematic_synergy", external: true }],
   },
   {
-    index: "08", name: "LEAP Career Forum v2", type: "Community product",
+    index: "09", name: "LEAP Career Forum v2", type: "Community product",
     description: "A Django rebuild for a nonprofit community, covering authentication, search, discussions, and deployment settings.",
     links: [{ label: "View code", href: "https://github.com/shuhang-f/LEAP-Career-Forum", external: true }],
   },
