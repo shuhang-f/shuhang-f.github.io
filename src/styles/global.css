@@ -1657,10 +1657,6 @@ button:focus-visible {
     grid-template-columns: 1fr 1fr;
   }
 
-  .more-work-grid article:last-child {
-    grid-column: 1 / -1;
-  }
-
   .timeline-list article {
     grid-template-columns: 110px 1fr;
   }
@@ -1788,10 +1784,6 @@ button:focus-visible {
   .more-work-grid {
     grid-template-columns: 1fr;
     gap: 1rem;
-  }
-
-  .more-work-grid article:last-child {
-    grid-column: auto;
   }
 
   .more-work-grid .project-kicker {

@@ -40,7 +40,7 @@ export const featuredProjects = [
     title: "An AI trading agent with guarded autonomous execution.",
     description:
       "A non-custodial AI trading terminal for Hyperliquid and Robinhood Chain, now in an invite-only pilot. The agent researches markets with live data and drafts trades. Typed code, not the model, authorizes every action. I built most of the agent's grounding and evals, the autonomous execution layer, and the Robinhood Chain trading stack.",
-    facts: ["Invite-only pilot", "47 of 48 eval samples pass", "TLA+ model of the order relay"],
+    facts: ["Invite-only pilot with 20+ users", "47 of 48 eval samples pass", "TLA+ model of the order relay"],
     links: [{ label: "Read the case study", href: "/work/trading-terminal/", external: false }],
     screenshot: {
       image: hiveRobinhoodDiscover,
@@ -53,8 +53,8 @@ export const featuredProjects = [
     name: "GiftForward",
     title: "A charity gift list that shows only promo codes proven to work.",
     description:
-      "A gift-shopping assistant for real charity wish lists, built with two teammates at the Product AI × SimplyCodes Hackathon. It loads a live list from MyRegistry, checks each gift against Axioms research, and shows a promo code only when SimplyCodes has verified that it works. I built the Next.js app on the three MCP servers, live price checks with Gemini and Google Search grounding, the Buy Now or Watch Later signal and watchlist, the filter that drops stale codes, and the Vercel deployment. My teammates built shared gift claiming, the budget planner, and the final design.",
-    facts: ["Built in one day with two teammates", "3 live MCP servers", "Live demo"],
+      "A gift-shopping assistant for foster children's holiday wish lists, built with two teammates. It won Best MCP / Systems Craft at the Holiday Shopping MCP Hackathon. It loads a live list from MyRegistry, checks each gift against Axioms research, and shows a promo code only when SimplyCodes has verified that it works. I built the Next.js app on the three MCP servers, live price checks with Gemini and Google Search grounding, the Buy Now or Watch Later signal and watchlist, the filter that drops stale codes, and the Vercel deployment. My teammates built shared gift claiming, the budget planner, and the final design.",
+    facts: ["Best MCP / Systems Craft award", "Built in one day with two teammates", "3 live MCP servers"],
     links: [
       { label: "Try the live demo", href: "https://giftforward.vercel.app/", external: true },
       { label: "View the code", href: "https://github.com/shuhang-f/giftforward", external: true },
@@ -102,7 +102,12 @@ export const featuredProjects = [
 
 export const otherProjects = [
   {
-    index: "05", name: "TFT Damage Lab", type: "Public project",
+    index: "05", name: "AI Voice Agent", type: "Take-home project",
+    description: "A TypeScript phone agent that verifies callers through a government API and Twilio text codes, looks up data in a legacy system, and negotiates within a set limit. It runs on synthetic data.",
+    links: [],
+  },
+  {
+    index: "06", name: "TFT Damage Lab", type: "Public project",
     description: "I built this while learning Teamfight Tactics. You can follow the damage calculation from inputs to formulas to results, in English or Chinese.",
     links: [
       { label: "Try the live app", href: "https://tft-damage-lab.vercel.app/", external: true },
@@ -110,22 +115,22 @@ export const otherProjects = [
     ],
   },
   {
-    index: "06", name: "OpenClaw at Home", type: "Personal infrastructure",
+    index: "07", name: "OpenClaw at Home", type: "Personal infrastructure",
     description: "I run a bilingual assistant through Telegram on my own server. Using it day to day has taught me about model quality, updates, credentials, outages, and recovery.",
     links: [{ label: "Read the operating story", href: "/work/openclaw-agent-hub/", external: false }],
   },
   {
-    index: "07", name: "Production Reliability", type: "QA + infrastructure",
+    index: "08", name: "Production Reliability", type: "QA + infrastructure",
     description: "I turned user-reported production failures into reproducible test cases and verified the fixes.",
     links: [{ label: "Read case study", href: "/work/production-reliability/", external: false }],
   },
   {
-    index: "08", name: "CineSphere v2", type: "Full-stack rebuild",
+    index: "09", name: "CineSphere v2", type: "Full-stack rebuild",
     description: "A React and Flask movie platform with typed interfaces, CSV import, MongoDB, and automated tests.",
     links: [{ label: "View code", href: "https://github.com/shuhang-f/Cinematic_synergy", external: true }],
   },
   {
-    index: "09", name: "LEAP Career Forum v2", type: "Community product",
+    index: "10", name: "LEAP Career Forum v2", type: "Community product",
     description: "A Django rebuild for a nonprofit community, covering authentication, search, discussions, and deployment settings.",
     links: [{ label: "View code", href: "https://github.com/shuhang-f/LEAP-Career-Forum", external: true }],
   },
@@ -251,6 +256,7 @@ export const caseStudies: CaseStudy[] = [
       ],
     },
     outcome: [
+      "Onboarded 20+ pilot users and turned their feedback into Telegram trading alerts and clearer wording, including renaming “agents” to “automations” after users were wary of handing trades to an AI.",
       "Wrote about 50 of 72 merged backend PRs and 79 of 120 frontend PRs. My areas: agent quality, autonomous execution on Hyperliquid, and nearly all of the Robinhood Chain trading stack.",
       "Built the agent's first eval harness: 16 versioned first-decision cases with deterministic scoring (47 of 48 live samples pass), plus a multi-turn harness I grew from 31 to 46 scripted conversations, including replays of real failing pilot chats.",
       "Wrote a TLA+ model of the relay's transaction journal. It checked 3.4M states, caught 5 deliberately broken variants, and found a nonce-reuse race under RPC lag that a follow-up PR fixed.",
@@ -261,7 +267,7 @@ export const caseStudies: CaseStudy[] = [
       "My teammate built the original agent scaffold and first Hyperliquid tool clients, durable automation persistence and the job queue, notifications and Telegram delivery, and beta access, service auth, rate limits and health monitoring.",
       "The founder set product direction, designed the UI in a prototype that I ported to production, and ran the production QA that drove my bug list.",
       "Agent tools only return quotes and drafts. Automations run without per-order approval, but only after the user authorizes a scoped agent wallet, and only within server-side policy limits.",
-      "It is an invite-only pilot. The evidence here is evals, tests and production checks, not adoption numbers.",
+      "It is an invite-only pilot with 20+ users. The evidence here is evals, tests and production checks, not adoption numbers.",
       "Screenshots come from a local build with no wallet connected, using live market data from November 11, 2026.",
     ],
     reflection: {
@@ -411,13 +417,13 @@ export const experience = [
     role: "Technical Sales & Product Operations Associate",
     company: "Advance Int’l Trading",
     description:
-      "Ran a part-time e-commerce operation end to end, from sourcing and hardware diagnostics to pricing, fulfillment, and customer support.",
+      "Ran a one-person, part-time e-commerce operation, from sourcing and hardware diagnostics to fulfillment and customer support. Grew monthly revenue from $1K to $6K at peak.",
   },
   {
     dates: "2023 — 2024",
-    role: "Engineering Lead",
+    role: "IT Specialist & Team Lead",
     company: "LEAP Career Forum",
     description:
-      "Led four developers building a nonprofit career platform with React and Django. Also managed hosting and supported community events.",
+      "Led four developers building a nonprofit career platform with React and Django. Also designed the UI in Figma, set up Docker and nginx with the team, and supported community events.",
   },
 ];
