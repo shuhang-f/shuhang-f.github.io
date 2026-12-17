@@ -33,7 +33,7 @@ const sectionNumber = (key: string) => String(sections.indexOf(key) + 1).padStar
 ---
 
 <BaseLayout
-  title={`${caseStudy.shortTitle} — Shuhang Feng`}
+  title={`${caseStudy.pageTitle} · Shuhang Feng`}
   description={caseStudy.summary}
   canonicalPath={`/work/${caseStudy.slug}/`}
   socialImage={null}
@@ -50,7 +50,7 @@ const sectionNumber = (key: string) => String(sections.indexOf(key) + 1).padStar
       <div class="case-hero-index">{caseStudy.index}</div>
       <div class="case-hero-copy">
         <p class="eyebrow">{caseStudy.kicker}</p>
-        <p class="case-hero-name">{caseStudy.shortTitle}</p>
+        <p class="case-hero-name">{caseStudy.shortTitle} · By <a href="/" rel="author">Shuhang</a></p>
         <h1 id="case-title">{caseStudy.title}</h1>
         <p class="case-hero-summary">{caseStudy.summary}</p>
       </div>
@@ -130,7 +130,7 @@ const sectionNumber = (key: string) => String(sections.indexOf(key) + 1).padStar
     )}
 
     {caseStudy.comparison && (
-      <section class="case-comparison" aria-labelledby="comparison-title">
+      <section class="case-comparison" id="evaluation" aria-labelledby="comparison-title">
         <div class="case-section-label"><span>{sectionNumber("comparison")} / Evaluation</span><span>Before and after</span></div>
         <h2 id="comparison-title">{caseStudy.comparison.title}</h2>
         <p class="comparison-intro">{caseStudy.comparison.intro}</p>

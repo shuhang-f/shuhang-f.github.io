@@ -13,6 +13,7 @@ export type CaseStudy = {
   kicker: string;
   title: string;
   shortTitle: string;
+  pageTitle: string;
   summary: string;
   timeframe: string;
   role: string;
@@ -41,7 +42,10 @@ export const featuredProjects = [
     description:
       "A non-custodial AI trading terminal for Hyperliquid and Robinhood Chain, now in an invite-only pilot. The agent researches markets with live data and drafts trades. Typed code, not the model, authorizes every action. I built most of the agent's grounding and evals, the autonomous execution layer, and the Robinhood Chain trading stack.",
     facts: ["Invite-only pilot with 20+ users", "47 of 48 eval samples pass", "TLA+ model of the order relay"],
-    links: [{ label: "Read the case study", href: "/work/trading-terminal/", external: false }],
+    links: [
+      { label: "Read the case study", href: "/work/trading-terminal/", external: false },
+      { label: "How I test the agent", href: "/notes/testing-ai-agents/", external: false },
+    ],
     screenshot: {
       image: hiveRobinhoodDiscover,
       alt: "Hive Terminal with the Discover panel ranking Robinhood Chain NFT collections, beside an agent answer that compares the NVDA and AMD stock tokens using live market data.",
@@ -143,6 +147,7 @@ export const caseStudies: CaseStudy[] = [
     kicker: "AI agent · Fintech · 2026–Now",
     title: "An AI trading agent where code, not the model, authorizes every trade.",
     shortTitle: "Hive Terminal",
+    pageTitle: "Hive Terminal — AI trading agent design and evaluation",
     summary:
       "A non-custodial AI trading terminal in an invite-only pilot. An agent researches Hyperliquid and Robinhood Chain markets with live data and drafts trades. A separate execution layer runs the orders and automations users authorize, without them present.",
     timeframe: "Invite-only pilot",
@@ -286,6 +291,7 @@ export const caseStudies: CaseStudy[] = [
     kicker: "Production operations · QA · 2024–Now",
     title: "Finding failures that testnet missed.",
     shortTitle: "Production Reliability",
+    pageTitle: "Production reliability — Testing live transactions",
     summary:
       "I developed a process for reproducing user-reported failures and checking fixes. I also operated the production systems and carried out a migration with zero data loss.",
     timeframe: "Used since 2024",
@@ -347,6 +353,7 @@ export const caseStudies: CaseStudy[] = [
     kicker: "Personal infrastructure · Daily use · 2026–Now",
     title: "Using a self-hosted AI assistant every day.",
     shortTitle: "OpenClaw at Home",
+    pageTitle: "OpenClaw at Home — Running a bilingual AI assistant",
     summary:
       "A bilingual AI assistant that runs on my own server and works through Telegram, with a backup model when the main one is unavailable.",
     timeframe: "Used daily on my own server",

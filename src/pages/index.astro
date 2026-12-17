@@ -15,6 +15,8 @@ const personSchema = {
   name: "Shuhang Feng",
   url: "https://shuhang-f.github.io/",
   jobTitle: "Product Engineer",
+  worksFor: { "@type": "Organization", name: "Ordinal Hive" },
+  knowsAbout: ["AI agents", "LLM evaluation", "API integration", "Production reliability"],
   alumniOf: [
     { "@type": "CollegeOrUniversity", name: "University of Southern California" },
     { "@type": "CollegeOrUniversity", name: "Northeastern University" },
@@ -26,8 +28,8 @@ const projectId = (index: string) => `project-${index}`;
 ---
 
 <BaseLayout
-  title="Shuhang Feng — Selected Work"
-  description="Shuhang Feng is a product engineer in California. Explore his AI trading agent, hackathon-built purchasing and property review agents, and community projects."
+  title="Shuhang Feng — AI Product Engineer at Ordinal Hive"
+  description="Shuhang Feng builds AI agents at Ordinal Hive. Explore Hive Terminal’s LLM evaluations, API integrations and the release checks he built from user reports."
   canonicalPath="/"
   socialImage="/og.png"
 >
@@ -37,13 +39,13 @@ const projectId = (index: string) => `project-${index}`;
   <main id="main" class="portfolio-home">
     <section class="portfolio-hero">
       <div class="portfolio-hero-copy">
-        <p class="tech-label">Product work · California · English + 中文</p>
+        <p class="tech-label">Applied AI · California · English + 中文</p>
         <h1>Hi, I’m Shuhang.</h1>
         <p class="portfolio-hero-lede">
-          I’m a product engineer in California. I build tools for trading and
-          community projects, and run an AI assistant on my own server. I like
-          making complicated tasks easier to follow, especially when people
-          need to review what an AI is about to do.
+          I’m an AI product engineer at Ordinal Hive. I work with traders to
+          understand where our agent gets stuck, connect it to live data and
+          turn the mistakes we find into tests. I also build tools for
+          community projects in California.
         </p>
         <div class="portfolio-actions">
           <a class="primary-link" href="#work">View selected work <span aria-hidden="true">↓</span></a>

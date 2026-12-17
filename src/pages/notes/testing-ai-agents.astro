@@ -1,0 +1,59 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import SiteHeader from "../../components/SiteHeader.astro";
+import SiteFooter from "../../components/SiteFooter.astro";
+
+const title = "We asked for a week. Our AI agent gave us a day.";
+const description = "How I turned a wrong time window in Hive Terminal into a repeatable test, and why I check tool selection separately from the final answer.";
+const article = {
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  headline: title,
+  description,
+  author: { "@type": "Person", name: "Shuhang Feng", url: Astro.site },
+  mainEntityOfPage: new URL(Astro.url.pathname, Astro.site),
+};
+---
+<BaseLayout title="Testing AI agents at Hive Terminal — Shuhang Feng" description={description}>
+  <script is:inline type="application/ld+json" set:html={JSON.stringify(article)} />
+  <SiteHeader compact />
+  <main id="main">
+    <article>
+      <p class="tech-label">Engineering notes · LLM evaluation</p>
+      <h1>{title}</h1>
+      <p class="byline">By <a href="/" rel="author">Shuhang</a> · Ordinal Hive</p>
+
+      <p>One of my favorite tests for Hive Terminal is five words long.</p>
+      <blockquote>“sol vs hype this week”</blockquote>
+      <p>Our trading agent compared the right two assets. It took the change over the last 24 hours and presented it as a weekly result. You could check both numbers against a live market feed and still miss the mistake.</p>
+      <p>Imagine a token that opened the week at $100, closed yesterday at $120 and trades at $110 today. It’s up 10% for the week and down about 8% for the day. Pick the wrong column and you’ve reversed the story.</p>
+
+      <h2>What counts as a week?</h2>
+      <p>For this comparison we use a rolling seven-day window. Someone asking on a Wednesday might mean “since Monday.” I want the answer to say which window it used, so the person reading it can tell whether we answered their question.</p>
+      <p>I turned the original request into a conversation we can replay. The new answer compares seven-day changes and ranges for both assets. Prices move every time we run the test. The relationship between the question and the time window should stay the same.</p>
+
+      <h2>Where I put the checks</h2>
+      <p>I built two sets of evaluations. The first looks at the agent’s opening move. Given a request, which tool does it reach for? Across 16 cases run three times each, it passed 47 of 48 checks. That score tells me very little about whether the final comparison is accurate.</p>
+      <p>The second set follows the conversation. I grew it from 31 to 46 scripts, including failures we saw in the pilot and during testing. That’s where the weekly comparison lives. It’s also where I can ask a follow-up and see whether the agent keeps using an old price.</p>
+
+      <h2>When more data made things worse</h2>
+      <p>For research questions, I changed the backend to fetch fresh market data before the model answers. Then I tried giving the same context to direct trade requests. The agent sometimes described an order draft it had never created.</p>
+      <p>So direct trade instructions skip that extra market context. If the agent says it drafted an order, I want to see the result from the tool that created it. A market quote can tell you what an asset costs. It can’t tell you whether there’s an order waiting for your signature.</p>
+      <p>That’s the question I take back to each new failure. What would I have to check to know this particular sentence is true?</p>
+      <footer><a href="/work/trading-terminal/#evaluation">See five requests before and after the fixes →</a></footer>
+    </article>
+  </main>
+  <SiteFooter />
+</BaseLayout>
+
+<style>
+  article { width: min(42rem, 89vw); margin: clamp(3rem, 8vw, 7rem) auto; }
+  h1, h2, blockquote { font-family: var(--serif); font-weight: 400; line-height: 1.08; text-wrap: balance; }
+  h1 { font-size: clamp(2.5rem, 6vw, 4.7rem); margin: 1rem 0; letter-spacing: -.035em; }
+  h2 { font-size: clamp(1.8rem, 4vw, 2.4rem); margin: 2.5rem 0 1rem; }
+  p:not(.tech-label) { font-size: 1.13rem; line-height: 1.7; margin-bottom: 1.15rem; }
+  .byline { color: var(--muted); border-bottom: 1px solid var(--line); padding-bottom: 2rem; }
+  blockquote { font-size: 1.8rem; color: var(--accent); margin: 1.6rem 0; }
+  a { color: var(--accent); text-decoration: underline; text-underline-offset: .2em; }
+  footer { border-top: 1px solid var(--line); margin-top: 2rem; padding-top: 1.5rem; }
+</style>
